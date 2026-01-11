@@ -13,7 +13,7 @@ int main () {
 // Inserindo os dados da Carta 1
 printf("@@@ CARTA 1 @@@ \n\n");
 printf("Digite o Nome do Estado:\n");         
-scanf(" %s", &Estado1);                       // Inserindo Estado
+scanf(" %s", Estado1);                       // Inserindo Estado
 printf("Digite A População:\n");
 scanf("%d", &População1);                     // Inserindo População
 printf("Digite a Area:\n");
@@ -22,12 +22,12 @@ printf("Digite o PIB:\n");
 scanf("%f", &PIB1);                           // Inserindo PIB
 printf("Digite o Numeros de Pontos Turisticos:\n");
 scanf("%d", &Num_pont_turisticos1);           // Inserindo Pontos Turisticos
-Dens_Demografica1 = População1/Area1;
+Dens_Demografica1 = (float)População1/Area1;
 
 // Inserindo os dados da Carta 2
 printf("@@@ CARTA 2 @@@ \n\n");
 printf("Digite o Nome do Estado:\n");         
-scanf(" %s", &Estado2);                       // Inserindo Estado
+scanf(" %s", Estado2);                       // Inserindo Estado
 printf("Digite A População:\n");
 scanf("%d", &População2);                      // Inserindo População
 printf("Digite a Area:\n");
@@ -36,7 +36,7 @@ printf("Digite o PIB:\n");
 scanf("%f", &PIB2);                            // Inserindo PIB
 printf("Digite o Numeros de Pontos Turisticos:\n");
 scanf("%d", &Num_pont_turisticos2);            // Inserindo Pontos Turisticos
-Dens_Demografica2 = População2/Area2;
+Dens_Demografica2 = (float)População2/Area2;
 
 printf("### Escolha umas das Opções para iniciar a Batalha das Cartas:### \n\n");
  // Menu 
@@ -57,12 +57,12 @@ case 1:    // Opcao 1
     printf("Atributos Escolhido: População\n");             // O atributo escolhido
     printf("Valor Carta 1: %d / Valor Carta 2: %d\n", População1, População2); // Os Valor dos atributos de cada carta
     printf("Carta 1 GANHOU!!\n"); }                      // carta ganhadora
-    if (População1<População2)  {
+  else if (População1<População2)  {
     printf("Estado: %s / Estado: %s\n", Estado1, Estado2);  // Os Estados
     printf("Atributos Escolhido: População\n");            // O atributo escolhido
     printf("Valor Carta 1: %d - Valor Carta 2: %d\n", População1, População2); // Os Valor dos atributos de cada carta
     printf("Carta 2 GANHOU!!\n");}                           // carta ganhadora
-    else  { printf("Estado: %s / Estado: %s\n", Estado1, Estado2);  // Os Estados
+  else  { printf("Estado: %s / Estado: %s\n", Estado1, Estado2);  // Os Estados
     printf("Atributos Escolhido: População\n");                   // O atributo escolhido
     printf("Valor Carta 1: %d / Valor Carta 2: %d\n", População1, População2); // Os Valor dos atributos de cada carta
     printf("Empate!\n");  }  // Empate!
@@ -72,17 +72,17 @@ case 1:    // Opcao 1
   if (Area1>Area2)  {
     printf("Estado: %s / Estado: %s\n", Estado1, Estado2); // Os Estados
     printf("Atributos Escolhido: Area\n");                  // O atributo escolhido
-    printf("Valor Carta 1: %2.f - Valor Carta 2: %2.f\n", Area1, Area2); // Os Valor dos atributos de cada carta
+    printf("Valor Carta 1: %2f - Valor Carta 2: %2f\n", Area1, Area2); // Os Valor dos atributos de cada carta
     printf("Area carta 1 GANHOU!!\n");}                  // carta ganhadora         
-  if (Area1<Area2) {
+  else if (Area1<Area2) {
     printf("Estado: %s / Estado: %s\n", Estado1, Estado2); // Os Estados
     printf("Atributos Escolhido: Area\n");                  // O atributo escolhido
-    printf("Valor Carta 1: %2.f - Valor Carta 2: %2.f\n", Area1, Area2); // Os Valor dos atributos de cada carta
+    printf("Valor Carta 1: %2f - Valor Carta 2: %2f\n", Area1, Area2); // Os Valor dos atributos de cada carta
     printf("Area carta 2 GANHOU!!\n");}                     // carta ganhadora     
   else {  
     printf("Estado: %s / Estado: %s\n", Estado1, Estado2); // Os Estados
     printf("Atributos Escolhido: Area\n");                  // O atributo escolhido
-    printf("Valor Carta 1: %2.f - Valor Carta 2: %2.f\n", Area1, Area2); // Os Valor dos atributos de cada carta
+    printf("Valor Carta 1: %2f - Valor Carta 2: %2f\n", Area1, Area2); // Os Valor dos atributos de cada carta
     printf("Empate!\n");  }                                 // Empate 
   break;
 
@@ -90,56 +90,56 @@ case 3:    // Opcao 3
   if (PIB1>PIB2)  {
     printf("Estado: %s / Estado: %s\n", Estado1, Estado2); // Os Estados
     printf("Atributos Escolhido: PIB\n");                   // O atributo escolhido
-    printf("Valor Carta 1: %2.f - Valor Carta 2: %2.f\n", PIB1, PIB2); // Os Valor dos atributos de cada carta
+    printf("Valor Carta 1: %2f - Valor Carta 2: %2f\n", PIB1, PIB2); // Os Valor dos atributos de cada carta
     printf("PIB carta 1 GANHOU!!\n");  }                     // carta ganhadora     
-    if (PIB1<PIB2) {
+else if (PIB1<PIB2) {
     printf("Estado: %s / Estado: %s\n", Estado1, Estado2); // Os Estados
     printf("Atributos Escolhido: PIB\n");                   // O atributo escolhido
-    printf("Valor Carta 1: %2.f - Valor Carta 2: %2.f\n", PIB1, PIB2);  // Os Valor dos atributos de cada carta
+    printf("Valor Carta 1: %2f - Valor Carta 2: %2f\n", PIB1, PIB2);  // Os Valor dos atributos de cada carta
     printf("PIB carta 2 GANHOU!!\n"); }                        // carta ganhadora     
-      else { 
+else { 
     printf("Estado: %s / Estado: %s\n", Estado1, Estado2); // Os Estados
     printf("Atributos Escolhido: PIB\n");                  // O atributo escolhido
-    printf("Valor Carta 1: %2.f - Valor Carta 2: %2.f\n", PIB1, PIB2);  // Os Valor dos atributos de cada carta
+    printf("Valor Carta 1: %2f - Valor Carta 2: %2f\n", PIB1, PIB2);  // Os Valor dos atributos de cada carta
     printf("Empate!\n"); }                              // Empate     
-  break;
+break;
 
 case 4:    // Opcao 4
-  if (Num_pont_turisticos1>Num_pont_turisticos2)  {
+if (Num_pont_turisticos1>Num_pont_turisticos2)  {
   printf("Estado: %s / Estado: %s\n", Estado1, Estado2); // Os Estados
   printf("Atributos Escolhido: Pontos Turisticos\n");     // O atributo escolhido
   printf("Valor Carta 1: %d - Valor Carta 2: %d\n", Num_pont_turisticos1, Num_pont_turisticos2); // Os Valor dos atributos de cada carta
   printf("Pontos Turisticos carta 1 GANHOU!!\n");  }       // carta ganhadora     
-  if (Num_pont_turisticos1<Num_pont_turisticos2)      {
+else if (Num_pont_turisticos1<Num_pont_turisticos2)      {
   printf("Estado: %s / Estado: %s\n", Estado1, Estado2); // Os Estados
   printf("Atributos Escolhido: Pontos Turisticos\n");     // O atributo escolhido
   printf("Valor Carta 1: %d - Valor Carta 2: %d\n", Num_pont_turisticos1, Num_pont_turisticos2); // Os Valor dos atributos de cada carta
   printf("Pontos turisticos carta 2 GANHOU!!\n");      }     // carta ganhadora     
-  else { 
+else { 
   printf("Estado: %s / Estado: %s\n", Estado1, Estado2); // Os Estados
   printf("Atributos Escolhido: Pontos Turisticos\n");    // O atributo escolhido
   printf("Valor Carta 1: %d - Valor Carta 2: %d\n", Num_pont_turisticos1, Num_pont_turisticos2);  // Os Valor dos atributos de cada carta
   printf("Empate!\n"); }            // Empate
-  break;
+break;
 
 case 5:    // Opcao 5
 
-  if (Dens_Demografica1<Dens_Demografica2)  {
+if (Dens_Demografica1<Dens_Demografica2)  {
     printf("Estado: %s / Estado: %s\n", Estado1, Estado2); // Os Estados
     printf("Atributos Escolhido: Densidade Demografica\n");  // O atributo escolhido
-    printf("Valor Carta 1: %2.f - Valor Carta 2: %2.f\n", Dens_Demografica1, Dens_Demografica2); // Os Valor dos atributos de cada carta
+    printf("Valor Carta 1: %2f - Valor Carta 2: %2f\n", Dens_Demografica1, Dens_Demografica2); // Os Valor dos atributos de cada carta
     printf("Densidade Demografica da carta 1 GANHOU!!\n");  }    // carta ganhadora     
-    if (Dens_Demografica1>Dens_Demografica2)      {
+else if (Dens_Demografica1>Dens_Demografica2)      {
       printf("Estado: %s / Estado: %s\n", Estado1, Estado2); // Os Estados
     printf("Atributos Escolhido: Densidade Demografica\n");  // O atributo escolhido
-    printf("Valor Carta 1: %2.f - Valor Carta 2: %2.f\n", Dens_Demografica1, Dens_Demografica2); // Os Valor dos atributos de cada carta 
+    printf("Valor Carta 1: %2f - Valor Carta 2: %2f\n", Dens_Demografica1, Dens_Demografica2); // Os Valor dos atributos de cada carta 
     printf("Densidade Demografica carta 2 GANHOU!!\n");      }    // carta ganhadora     
-      else {
+else {
     printf("Estado: %s / Estado: %s\n", Estado1, Estado2); // Os Estados
     printf("Atributos Escolhido: Densidade Demografica\n");  // O atributo escolhido
-    printf("Valor Carta 1: %2.f - Valor Carta 2: %2.f\n", Dens_Demografica1, Dens_Demografica2); // Os Valor dos atributos de cada carta
+    printf("Valor Carta 1: %2f - Valor Carta 2: %2f\n", Dens_Demografica1, Dens_Demografica2); // Os Valor dos atributos de cada carta
     printf("Empate!\n"); }     // Empate                         
-  break;
+break;
 
 default:
   printf ("Opção Invalida!\n");         // Usurario Digita a Opção errada
