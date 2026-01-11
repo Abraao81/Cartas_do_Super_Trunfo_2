@@ -5,19 +5,15 @@
 int main () {
 
   // Declaração das variaveis
- char Estado1, Estado2, Codigo1[4], Codigo2[4], Nome_cidade1[30], Nome_cidade2[30];
+ char Estado1[30], Estado2[30];
  int População1, População2, Num_pont_turisticos1, Num_pont_turisticos2;
- float Area1, PIB1, Area2, PIB2;
- // Inserindo os dados da Carta 1
-printf ("Digite os dados das Cartas 1 & Carta 2:\n\n" ); 
- // Carta 1
-printf ("@@@@@Carta 1:@@@@@\n");
-printf("Digite a Letra inicial do ESTADO:\n");
-scanf(" %c", &Estado1);                       // Inserindo Estado
-printf("Digite o Codigo da Carta:\n");
-scanf("%s", &Codigo1);                        // Inserindo Código
-printf("Digite o Nome da Cidade:\n");
-scanf("%s", &Nome_cidade1);                   // Inserindo Cidade
+ float Area1, PIB1, Area2, PIB2, Dens_Demografica1, Dens_Demografica2;
+ int opcao;
+
+// Inserindo os dados da Carta 1
+printf("@@@ CARTA 1 @@@ \n\n");
+printf("Digite o Nome do Estado:\n");         
+scanf(" %s", &Estado1);                       // Inserindo Estado
 printf("Digite A População:\n");
 scanf("%d", &População1);                     // Inserindo População
 printf("Digite a Area:\n");
@@ -26,16 +22,12 @@ printf("Digite o PIB:\n");
 scanf("%f", &PIB1);                           // Inserindo PIB
 printf("Digite o Numeros de Pontos Turisticos:\n");
 scanf("%d", &Num_pont_turisticos1);           // Inserindo Pontos Turisticos
+Dens_Demografica1 = População1/Area1;
 
-// Carta 2
-
-printf ("@@@@@Carta 2:@@@@@\n");
-printf("Digite a Letra inicial do ESTADO:\n");
-scanf(" %c", &Estado2);                        // Inserindo Estado
-printf("Digite o Codigo da Carta:\n");
-scanf("%s", &Codigo2);                         // Inserindo Codigo
-printf("Digite o Nome da Cidade:\n");
-scanf("%s", &Nome_cidade2);                    // Inserindo Nome
+// Inserindo os dados da Carta 2
+printf("@@@ CARTA 2 @@@ \n\n");
+printf("Digite o Nome do Estado:\n");         
+scanf(" %s", &Estado2);                       // Inserindo Estado
 printf("Digite A População:\n");
 scanf("%d", &População2);                      // Inserindo População
 printf("Digite a Area:\n");
@@ -44,28 +36,134 @@ printf("Digite o PIB:\n");
 scanf("%f", &PIB2);                            // Inserindo PIB
 printf("Digite o Numeros de Pontos Turisticos:\n");
 scanf("%d", &Num_pont_turisticos2);            // Inserindo Pontos Turisticos
-  
-// Imprimindo os Dados da Carta 1 
+Dens_Demografica2 = População2/Area2;
 
-printf ("@@@@@Carta 1:@@@@@\n");
-printf("Estado: %c \n", Estado1);
-printf("Codigo: %s \n", Codigo1);
-printf("Nomr da Cidade: %s \n", Nome_cidade1);
+printf("### Escolha umas das Opções para iniciar a Batalha das Cartas:### \n\n");
+ // Menu 
+printf("1 Comparação da população:\n");
+printf("2 Comparação da Area:\n");
+printf("3 Comparação do PIB:\n");
+printf("4 Comparação da Pontos Turisticos:\n");
+printf("5 Comparação da Densidade Demográfica:\n");
+
+ // Inserindo a Opcao
+scanf("%d", &opcao);
+
+switch (opcao)
+{
+case 1:    // Opcao 1
+  if (População1>População2) {
+    printf("Estado: %s / Estado: %s\n", Estado1, Estado2);  // Os Estados
+    printf("Atributos Escolhido: População\n");             // O atributo escolhido
+    printf("Valor Carta 1: %d / Valor Carta 2: %d\n", População1, População2); // Os Valor dos atributos de cada carta
+    printf("Carta 1 GANHOU!!\n"); }                      // carta ganhadora
+    if (População1<População2)  {
+    printf("Estado: %s / Estado: %s\n", Estado1, Estado2);  // Os Estados
+    printf("Atributos Escolhido: População\n");            // O atributo escolhido
+    printf("Valor Carta 1: %d - Valor Carta 2: %d\n", População1, População2); // Os Valor dos atributos de cada carta
+    printf("Carta 2 GANHOU!!\n");}                           // carta ganhadora
+    else  { printf("Estado: %s / Estado: %s\n", Estado1, Estado2);  // Os Estados
+    printf("Atributos Escolhido: População\n");                   // O atributo escolhido
+    printf("Valor Carta 1: %d / Valor Carta 2: %d\n", População1, População2); // Os Valor dos atributos de cada carta
+    printf("Empate!\n");  }  // Empate!
+  break;
+
+  case 2:    // Opcao 2
+  if (Area1>Area2)  {
+    printf("Estado: %s / Estado: %s\n", Estado1, Estado2);
+    printf("Atributos Escolhido: Area\n"); 
+    printf("Valor Carta 1: %2.f - Valor Carta 2: %2.f\n", Area1, Area2);
+    printf("Area carta 1 GANHOU!!\n");} 
+  if (Area1<Area2) {
+    printf("Estado: %s / Estado: %s\n", Estado1, Estado2);
+    printf("Atributos Escolhido: Area\n"); 
+    printf("Valor Carta 1: %2.f - Valor Carta 2: %2.f\n", Area1, Area2);
+    printf("Area carta 2 GANHOU!!\n");}
+  else {  
+    printf("Estado: %s / Estado: %s\n", Estado1, Estado2);
+    printf("Atributos Escolhido: Area\n"); 
+    printf("Valor Carta 1: %2.f - Valor Carta 2: %2.f\n", Area1, Area2);
+    printf("Empate!\n");  }
+  break;
+
+case 3:    // Opcao 3
+  if (PIB1>PIB2)  {
+    printf("Estado: %s / Estado: %s\n", Estado1, Estado2);
+    printf("Atributos Escolhido: PIB\n"); 
+    printf("Valor Carta 1: %2.f - Valor Carta 2: %2.f\n", PIB1, PIB2); 
+    printf("PIB carta 1 GANHOU!!\n");  }
+    if (PIB1<PIB2) {
+    printf("Estado: %s / Estado: %s\n", Estado1, Estado2);
+    printf("Atributos Escolhido: PIB\n"); 
+    printf("Valor Carta 1: %2.f - Valor Carta 2: %2.f\n", PIB1, PIB2); 
+    printf("PIB carta 2 GANHOU!!\n"); }
+      else { 
+    printf("Estado: %s / Estado: %s\n", Estado1, Estado2);
+    printf("Atributos Escolhido: PIB\n"); 
+    printf("Valor Carta 1: %2.f - Valor Carta 2: %2.f\n", PIB1, PIB2); 
+    printf("Empate!\n"); }
+  break;
+
+case 4:    // Opcao 4
+  if (Num_pont_turisticos1>Num_pont_turisticos2)  {
+  printf("Estado: %s / Estado: %s\n", Estado1, Estado2);
+  printf("Atributos Escolhido: Pontos Turisticos\n"); 
+  printf("Valor Carta 1: %d - Valor Carta 2: %d\n", Num_pont_turisticos1, Num_pont_turisticos2); 
+  printf("Pontos Turisticos carta 1 GANHOU!!\n");  }
+  if (Num_pont_turisticos1<Num_pont_turisticos2)      {
+  printf("Estado: %s / Estado: %s\n", Estado1, Estado2);
+  printf("Atributos Escolhido: Pontos Turisticos\n"); 
+  printf("Valor Carta 1: %d - Valor Carta 2: %d\n", Num_pont_turisticos1, Num_pont_turisticos2); 
+  printf("Pontos turisticos carta 2 GANHOU!!\n");      }
+  else { 
+  printf("Estado: %s / Estado: %s\n", Estado1, Estado2);
+  printf("Atributos Escolhido: Pontos Turisticos\n"); 
+  printf("Valor Carta 1: %d - Valor Carta 2: %d\n", Num_pont_turisticos1, Num_pont_turisticos2); 
+  printf("Empate!\n"); }
+  break;
+
+case 5:    // Opcao 5
+
+  if (Dens_Demografica1<Dens_Demografica2)  {
+    printf("Estado: %s / Estado: %s\n", Estado1, Estado2);
+    printf("Atributos Escolhido: DEnsudade Demografica\n"); 
+    printf("Valor Carta 1: %2.f - Valor Carta 2: %2.f\n", Dens_Demografica1, Dens_Demografica2); 
+    printf("Densidade Demografica da carta 1 GANHOU!!\n");  }
+    if (Dens_Demografica1>Dens_Demografica2)      {
+      printf("Estado: %s / Estado: %s\n", Estado1, Estado2);
+    printf("Atributos Escolhido: DEnsudade Demografica\n"); 
+    printf("Valor Carta 1: %2.f - Valor Carta 2: %2.f\n", Dens_Demografica1, Dens_Demografica2); 
+    printf("Densidade Demografica carta 2 GANHOU!!\n");      }
+      else {
+    printf("Estado: %s / Estado: %s\n", Estado1, Estado2);
+    printf("Atributos Escolhido: DEnsudade Demografica\n"); 
+    printf("Valor Carta 1: %2.f - Valor Carta 2: %2.f\n", Dens_Demografica1, Dens_Demografica2); 
+    printf("Empate!\n"); }
+  break;
+
+default:
+  printf ("Opção Invalida!\n");         // Usurario Digita a Opção errada
+  break;
+}
+
+// Imprimindo os Dados da Carta 1 
+/*printf ("@@@@@Carta 1:@@@@@\n");
+printf("Estado: %s \n", Estado1);
 printf("População: %d \n", População1);
 printf("Area: %2.f \n", Area1);
 printf("PIB: %2.f \n", PIB1);
 printf("Pontos Turisticos: %d \n", &Num_pont_turisticos1);
+printf("Densidade Demografica: %2.f \n", Dens_Demografica1);
 
 // Imprimindo os Dados Carta 2
 
 printf ("@@@@@Carta 2:@@@@@\n");
 printf("Estado: %c \n", Estado2);
-printf("Codigo: %s \n", Codigo2);
-printf("Nomr da Cidade: %s \n", Nome_cidade2);
 printf("População: %d \n", População2);
 printf("Area: %2.f \n", Area2);
 printf("PIB: %2.f \n", PIB2);
 printf("Pontos Turisticos: %d \n", Num_pont_turisticos2);
+printf("Densidade Demografica: %2.f \n", Dens_Demografica2);*/
 
-  return 0;
+return 0;
 }
