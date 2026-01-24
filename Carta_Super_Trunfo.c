@@ -44,53 +44,14 @@ PIB_per_Capita2 = PIB2/(float)População2;            // calculo PIB per Capita
 Dens_Demografica2 = (float)População2/Area2;  // calculo Densidade Demografica
 Superpode2 = (float)População2 + Area2 + PIB2 + (float)Num_pont_turisticos2 + PIB_per_Capita2 + (1.0/Dens_Demografica2);
 
-  if (População1>População2) {
-    printf("População Carta 1 Venceu!!\n"); }      // carta ganhadora
-  else if (População1<População2)  {
-    printf("População Carta 2 Venceu!!\n");}       // carta ganhadora
-  else  {  printf("Empate!\n");  }             // Empate! 
-  
-  if (Area1>Area2)  {
-    printf("Area carta 1 Venceu!!\n");}          // carta ganhadora         
-  else if (Area1<Area2) {
-    printf("Area carta 2 Venceu!!\n");}          // carta ganhadora     
-  else {  
-    printf("Empate!\n");  }                      // Empate 
- 
-  if (PIB1>PIB2)  {
-    printf("PIB carta 1 Venceu!!\n");  }     // carta ganhadora     
-  else if (PIB1<PIB2) {
-    printf("PIB carta 2 Venceu!!\n"); }      // carta ganhadora     
-  else { 
-    printf("Empate!\n"); }                   // Empate     
-
-  if (Num_pont_turisticos1>Num_pont_turisticos2)  {
-  printf("Pontos Turisticos carta 1 Venceu!!\n");  }       // carta ganhadora     
-  else if (Num_pont_turisticos1<Num_pont_turisticos2) {
-  printf("Pontos turisticos carta 2 Venceu!!\n");      }     // carta ganhadora     
-  else { 
-  printf("Empate!\n"); }            // Empate
-
-  if (Dens_Demografica1<Dens_Demografica2)  {
-    printf("Densidade Demografica da carta 1 Venceu!!\n");  }    // carta ganhadora     
-  else if (Dens_Demografica1>Dens_Demografica2)      {
-    printf("Densidade Demografica carta 2 Venceu!!\n");      }    // carta ganhadora     
-  else {
-    printf("Empate!\n"); }     // Empate 
-  
-  if (PIB_per_Capita1>PIB_per_Capita2)  {
-    printf("PIB per Capita carta 1 Venceu!!\n");  }     // carta ganhadora     
-  else if (PIB_per_Capita1<PIB_per_Capita2) {
-    printf("PIB per Capita carta 2 Venceu!!\n"); }      // carta ganhadora     
-  else { 
-    printf("Empate!\n"); }                   // Empate   
-
-  if (Superpode1>Superpode2)  {
-    printf("Super Pode da carta 1 Venceu!!\n");  }    // carta ganhadora     
-  else if (Superpode1<Superpode2)      {
-    printf("Super Pode da carta 2 Venceu!!\n");      }    // carta ganhadora     
-  else {
-    printf("Empate!\n"); }     // Empate                         
+  printf("População: Carta %d venceu (%d)\n", (População1 > População2 ? 1 : 2), (População1 > População2));
+  printf("Area: Carta %d venceu (%d)\n", (Area1 > Area2 ? 1 : 2), (Area1 > Area2)); 
+  printf("PIB: Carta %d venceu (%d)\n", (PIB1 > PIB2 ? 1 : 2), (PIB1 > PIB2)); 
+  printf("Pontos Turistico: Carta %d venceu (%d)\n", (Num_pont_turisticos1 > Num_pont_turisticos2 ? 1 : 2), (Num_pont_turisticos1 > Num_pont_turisticos2)); 
+  printf("Densidade Demograficxa: Carta %d venceu (%d)\n", (Dens_Demografica1 < Dens_Demografica2 ? 1 : 2), (Dens_Demografica1 < Dens_Demografica2)); 
+  printf("PIB per Capita: Carta %d venceu (%d)\n", (PIB_per_Capita1 > PIB_per_Capita2 ? 1 : 2), (PIB_per_Capita1 > PIB_per_Capita2)); 
+  printf("Super Poder: Carta %d venceu (%d)\n", (Superpode1> Superpode2 ? 1 : 2), (Superpode1 > Superpode2)); 
+                     
 
 return 0;
 }
