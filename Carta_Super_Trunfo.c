@@ -44,12 +44,11 @@ PIB_per_Capita2 = PIB2/(float)População2;            // calculo PIB per Capita
 Dens_Demografica2 = (float)População2/Area2;  // calculo Densidade Demografica
 Superpode2 = (float)População2 + Area2 + PIB2 + (float)Num_pont_turisticos2 + PIB_per_Capita2 + (1.0/Dens_Demografica2);
 
- /*/ if (População1>População2) {
+  if (População1>População2) {
     printf("População Carta 1 Venceu!!\n"); }      // carta ganhadora
   else if (População1<População2)  {
     printf("População Carta 2 Venceu!!\n");}       // carta ganhadora
-  else  {  printf("Empate!\n");  }             // Empate! */
-  printf("População: Carta %d venceu (%d)\n", (População1 > População2 ? 1 : 2), (População1 > População2));
+  else  {  printf("Empate!\n");  }             // Empate! 
   
   if (Area1>Area2)  {
     printf("Area carta 1 Venceu!!\n");}          // carta ganhadora         
@@ -57,7 +56,7 @@ Superpode2 = (float)População2 + Area2 + PIB2 + (float)Num_pont_turisticos2 + 
     printf("Area carta 2 Venceu!!\n");}          // carta ganhadora     
   else {  
     printf("Empate!\n");  }                      // Empate 
-
+ 
   if (PIB1>PIB2)  {
     printf("PIB carta 1 Venceu!!\n");  }     // carta ganhadora     
   else if (PIB1<PIB2) {
